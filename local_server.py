@@ -15,7 +15,7 @@ def add_cors(response):
     return response
 
 # Your Google AI Studio Key (rotate before public launch)
-GEMINI_API_KEY = "AQ.Ab8RN6ID3CpN6V-kSDZbfB8oPnyjoglpJeG6eBnZ6Ygw9RBiUw"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 

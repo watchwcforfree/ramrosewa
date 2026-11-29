@@ -94,6 +94,32 @@ export const DEFAULT_PRODUCTS = [
       { name: "zoneId", label: "Zone ID", placeholder: "e.g. 1234", required: true }
     ]
   },
+
+  {
+    id: "clash_of_clans",
+    name: "Clash of Clans (Pass & Gems)",
+    category: "gaming",
+    badge: "Supercell ID",
+    buttonText: "Top Up",
+    deliveryType: "uid_topup",
+    logo: getLogoUrl("supercell.com"),
+    fallbackLogo: getLogoUrl("clashofclans.com"),
+    description: "Gold Pass, Event Pass & Gem Packs via Supercell ID. Safe & official.",
+    packages: [
+      { id: "coc_gold_pass", name: "Gold Pass (Monthly Subscription)", usd: 6.99, margin: 130, tag: "Most Popular" },
+      { id: "coc_event_pass", name: "Event Pass (Seasonal)", usd: 4.99, margin: 110 },
+      { id: "coc_gems_500", name: "500 Gems (Pile of Gems)", usd: 4.99, margin: 110 },
+      { id: "coc_gems_1200", name: "1,200 Gems (Bag of Gems)", usd: 9.99, margin: 160, tag: "Best Value" },
+      { id: "coc_gems_2500", name: "2,500 Gems (Sack of Gems)", usd: 19.99, margin: 230 },
+      { id: "coc_gems_6500", name: "6,500 Gems (Box of Gems)", usd: 49.99, margin: 350 },
+      { id: "coc_gems_14000", name: "14,000 Gems (Chest of Gems)", usd: 99.99, margin: 500 }
+    ],
+    fields: [
+      { name: "playerTag", label: "Player Tag (Starts with #)", placeholder: "e.g. #2PP9R8V0", required: true },
+      { name: "supercellEmail", label: "Supercell ID Email", placeholder: "Email linked to your village", required: true }
+    ]
+  },
+  
   {
     id: "roblox_robux",
     name: "Roblox Robux Gift Card",

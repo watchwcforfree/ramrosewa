@@ -273,6 +273,7 @@ class RamrosewaApp {
     const aiForm = document.getElementById("ai-chat-form");
     const aiInput = document.getElementById("ai-user-input");
     const aiBody = document.getElementById("ai-chat-body");
+    
 
     if (!btnToggleAi || !aiWindow) return;
 
@@ -302,8 +303,8 @@ class RamrosewaApp {
       aiBody.appendChild(botMsgEl);
       aiBody.scrollTop = aiBody.scrollHeight;
 
-      const host = window.location.hostname === "127.0.0.1" ? "127.0.0.1" : "localhost";
-      const apiUrl = `http://${host}:5000/chat`;
+      const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      const apiUrl = isLocal ? `http://${window.location.hostname}:5000/chat` : "/api/chat";
 
       const userOrders = (accountManager.orders || []).slice(0, 8).map(o => ({
         orderId: o.orderCode || `#${o.id.slice(-6).toUpperCase()}`,
